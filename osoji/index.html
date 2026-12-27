@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>年末の大掃除 2026</title>
-<meta name="claude:search" content="12月29日から31日までの大掃除の計画。全作業と手順が、日ごとの色の面に最初から開いて並ぶ。終わったものに印を付ける。作業ごとに2人のどちらがやるかが決まっていて、日ごとにシャッフルできる。準備は黄、29日は青、30日は緑、31日は赤。大掃除のチェックリスト、やることリスト。">
+<meta name="claude:search" content="12月29日から31日までの大掃除の計画。全作業と手順が、日ごとの色の面に最初から開いて並ぶ。終わったものに印を付ける。作業ごとに2人のどちらがやるかが、みかんともちの丸で決まっていて、日ごとにシャッフルできる。準備は黄、29日は青、30日は緑、31日は赤。大掃除のチェックリスト、やることリスト。">
 <meta property="og:title" content="年末の大掃除"><meta property="og:description" content="12月29日から31日の、分担と手順"><meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/line-seed-jp@5.3.3/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/line-seed-jp@5.3.3/700.css">
@@ -33,15 +33,16 @@ label{display:grid;grid-template-columns:30px 1fr auto;gap:13px;align-items:cent
 label b{font-size:27px;line-height:1.2;word-break:keep-all}
 input{appearance:none;-webkit-appearance:none;width:30px;height:30px;margin:0;border:0;border-radius:0;background:#fff;cursor:pointer}.c0 input{box-shadow:inset 0 0 0 3px #111}
 input:checked{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M5 14l6 6L23 7' fill='none' stroke='%23111' stroke-width='5'/%3E%3C/svg%3E") center/100%}
-.m{width:46px;height:46px;border-radius:50%;background:#fff;color:#111;font-weight:700;font-size:16px;display:grid;place-items:center;white-space:nowrap}.m0{background:#ffdf1f;font-size:18px}.m2{width:74px;border-radius:23px;background:linear-gradient(90deg,#ffdf1f 50%,#fff 50%);font-size:15px}
+.m{width:52px;height:52px;border-radius:50%;background:#fff;color:#111;font-weight:700;font-size:16px;display:grid;place-items:center;white-space:nowrap}.m0{background:#ffdf1f;font-size:14px}.m2{width:78px;border-radius:26px;background:linear-gradient(90deg,#ffdf1f 50%,#fff 50%);font-size:15px}
 article ul{list-style:none;padding:2px 0 0 43px;font-size:16px;text-wrap:pretty}article li+li{margin-top:3px}
 .ok ul,.ok .m{display:none}.ok b{font-size:18px;font-weight:400;text-decoration:line-through}.ok{padding-block:2px}
 #bar{position:fixed;inset:auto 0 0;z-index:3;background:#111;color:#fff;border:0;font-weight:700;font-size:18px;width:100%;padding:18px 20px calc(18px + env(safe-area-inset-bottom,0px))}
 </style>
 <h1 class="in">年末の大掃除</h1>
-<nav aria-label="日"><a class="c0" href="#d27"><b>準備</b><span>残り2</span></a><a class="c1" href="#d29"><b>29</b><span>残り9</span></a><a class="c2" href="#d30"><b>30</b><span>残り8</span></a><a class="c3" href="#d31"><b>31</b><span>残り9</span></a></nav>
+<nav aria-label="日"><a class="c0" href="#d27"><b>準備</b><span>残り3</span></a><a class="c1" href="#d29"><b>29</b><span>残り9</span></a><a class="c2" href="#d30"><b>30</b><span>残り8</span></a><a class="c3" href="#d31"><b>31</b><span>残り9</span></a></nav>
 <main>
 <section class="day c0" id="d27"><div class="in"><div class="h"><h2>準備<small>28日まで</small></h2></div>
+<article id="pick"><label><input type="checkbox" id="k-pick"><b>みかんか、<wbr>もちか決める</b></label><ul><li>黄色い丸がみかん、白い丸がもち</li><li>自分の丸が付いた作業をやる</li></ul></article>
 <article id="order"><label><input type="checkbox" id="k-order"><b>洗剤を<wbr>注文</b></label><ul><li>受け取りは29日の午前か、置き配</li></ul></article>
 <article id="garbage"><label><input type="checkbox" id="k-garbage"><b>ごみの日を<wbr>調べる</b></label><ul><li>年内最後の収集日はいつか</li><li>29日の不用品が間に合うか</li></ul></article>
 </div></section>
@@ -108,7 +109,7 @@ article ul{list-style:none;padding:2px 0 0 43px;font-size:16px;text-wrap:pretty}
 <script>
 {
 const X={"d29": {"futon": 2, "shoes": 1, "blanket": 1, "clothes": 0, "closet": 0, "trash": 1, "bathm": 1, "bathf": 1, "pipe": 1}, "d30": {"hood": 2, "stove": 2, "fridge": 1, "sink": 1, "kdrain": 1, "basin": 1, "bmirror": 1, "toilet": 2}, "d31": {"mold": 2, "fan": 1, "high": 1, "curtain": 1, "floor": 2, "entry": 1, "range": 1, "washer": 1, "small": 1}}; // 作業の重さ。0は2人でやる
-const $=i=>document.getElementById(i),P=['彼','彼女','ふたり'],K=Object.keys(X),A=[...document.querySelectorAll('article')],box=a=>a.querySelector('input'),ids=new Set(A.map(a=>a.id));
+const $=i=>document.getElementById(i),P=['みかん','もち','ふたり'],K=Object.keys(X),A=[...document.querySelectorAll('article')],box=a=>a.querySelector('input'),ids=new Set(A.map(a=>a.id));
 let S=K.map((k,i)=>i+1);
 // 重さの近い作業を2つずつ組にして、1つずつ配る。番号が同じなら、どの端末でも同じ分担になる
 const deal=(k,n)=>{let a=Math.imul(n,2654435761)>>>0;const R=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},w={},c=[0,0],L=[];
