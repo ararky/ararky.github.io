@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>年末の大掃除 2026</title>
-<meta name="claude:search" content="12月29日から31日までの大掃除の計画。いまやることを1つだけその日の色の面に大きく出し、手順と「終わった」ボタンを付ける。残りの作業は、やる順に下へ並ぶ。準備は黄、29日は青、30日は緑、31日は赤で、色の四角で切り替える。大掃除のチェックリスト、やることリスト。">
+<meta name="claude:search" content="12月29日から31日までの大掃除の計画。いまやることを1つだけその日の色の面に大きく出し、手順と「終わった」ボタンを付ける。残りの作業は、やる順に下へ並ぶ。準備は黄、29日は青、30日は緑、31日は赤で、色の四角で切り替える。2人で遊ぶ「お菓子オークション」で、作業の分担も決められる。大掃除のチェックリスト、やることリスト。">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/line-seed-jp@5.3.3/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/line-seed-jp@5.3.3/700.css">
 <style>
@@ -53,6 +53,28 @@ nav [aria-pressed=true]{border-color:#111;box-shadow:inset 0 0 0 3px #fff}
 <main><section id="now" aria-live="polite"><div class="in"><p id="when"></p><h2 id="name"></h2><p id="warn"></p><ul id="how"></ul><button type="button" id="did"></button></div></section>
 
 <style>
+#play{border-bottom:4px solid #111}
+#play .in{padding-block:20px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
+#play p{font-size:18px;font-weight:700}
+.btn{border:4px solid #111;background:#fff;color:#111;font-weight:700;font-size:18px;min-height:58px;padding:8px 22px;text-align:center}
+.btn:disabled{opacity:.45;cursor:default}
+#game{background:var(--c);color:var(--t);min-height:100vh;border-top:4px solid #111}
+#game .in{max-width:640px;padding-block:20px 40px}
+#game h2{font-size:min(11vw,60px);line-height:1.18;margin:14px 0 18px}
+#game p{font-size:18px}#game ol{padding-left:1.4em;font-size:18px}#game ol li{margin-top:8px}
+#game .btn{width:100%;margin-top:24px}#game .x{text-decoration:underline;text-underline-offset:4px;min-height:44px}
+#game label{display:block;font-weight:700;margin-top:16px}#game input{display:block;width:100%;font:inherit;font-size:20px;border:4px solid #111;border-radius:0;background:#fff;color:#111;padding:10px 12px;margin-top:4px}
+.q{padding:18px 0;border-bottom:2px solid currentColor}.q b{font-size:24px}
+.q div{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+.q button{border:4px solid #111;background:#fff;color:#111;font-size:22px;font-weight:700;text-align:center;min-height:54px}.q [aria-pressed=true]{background:#111;color:#fff}
+.vs{display:grid;grid-template-columns:1fr 1fr;border:4px solid #111;background:#fff;color:#111;text-align:center}
+.vs div{padding:14px 8px}.vs div+div{border-left:4px solid #111}.vs b{display:block;font-size:84px;line-height:1.1}.vs .lose{opacity:.35}
+#game .big{font-size:26px;font-weight:700;line-height:1.45;margin-top:20px}
+.sum{background:#fff;color:#111;border:4px solid #111;margin-top:16px}.sum h3{font-size:22px;padding:12px 16px;border-bottom:4px solid #111;display:flex;justify-content:space-between}
+.sum button{display:flex;justify-content:space-between;width:100%;padding:11px 16px;border-bottom:1px solid #111;font-size:18px}.sum li:last-child button{border:0}.sum p{padding:12px 16px}
+</style>
+<section id="play"><div class="in"><p id="score" hidden></p><button type="button" class="btn" id="start"></button></div></section>
+<style>
 #rest{padding-block:34px 20px}
 #rest h2{font-size:16px;color:var(--sub);margin-bottom:4px}#rest h2:not(:first-child){margin-top:36px}
 #rest li button{display:grid;grid-template-columns:3.2em 1fr auto;align-items:baseline;width:100%;padding:13px 0;border-bottom:2px solid var(--line)}
@@ -60,7 +82,7 @@ nav [aria-pressed=true]{border-color:#111;box-shadow:inset 0 0 0 3px #fff}
 #fin b{color:var(--sub);font-weight:400;font-size:18px;text-decoration:line-through}#fin span:last-child{color:#111;text-decoration:underline;text-underline-offset:4px}
 #st{font-size:14px;color:var(--sub);padding-block:16px 0;min-height:2em}
 </style>
-<div class="in" id="rest"><h2 id="t1">このあと、この順にやる</h2><ul id="todo"></ul><h2 id="t2">終わった</h2><ul id="fin"></ul><p id="st" role="status"></p></div></main></div>
+<div class="in" id="rest"><h2 id="t1">このあと、この順にやる</h2><ul id="todo"></ul><h2 id="t2">終わった</h2><ul id="fin"></ul><p id="st" role="status"></p></div></main><section id="game" hidden aria-live="polite"><div class="in" id="gin"></div></section></div>
 
 <style>
 #more{max-width:1120px;margin:auto;padding:56px 20px 88px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:52px 40px}
@@ -117,31 +139,66 @@ const $=i=>document.getElementById(i),done={},by={};
 for(const d of D){d[4]=d[4].filter(Array.isArray);let g='';for(const t of d[4]){g=t[6]||g;t.g=g.split('、')[0];t.long=g;by[t[0]]=t}}
 const nm=t=>t[1].replace('|','');let cur=0,pick=null;
 $('tabs').innerHTML=D.map((d,i)=>`<button type="button" class="c${i}" data-i="${i}"><b>${d[1]}</b><span></span></button>`).join('');
+const S={n:['',''],w:{},p:{}},esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const who=i=>S.n[i]||['ひとりめ','ふたりめ'][i],own=t=>S.w[t[0]]==null?'':S.w[t[0]]==2?'ふたりで':who(S.w[t[0]]);
+const eat=(i,f)=>Object.keys(S.w).reduce((a,k)=>a+(by[k]&&(!f||done[k])&&(S.w[k]==i||S.w[k]==2)?+S.p[k]||0:0),0);
 const li=(t,x)=>`<li><button type="button" data-t="${t[0]}"><span>${t.g}</span><b>${nm(t)}</b><span>${x}</span></button></li>`;
 const draw=()=>{
  [...$('tabs').children].forEach((b,i)=>{const n=D[i][4].filter(t=>!done[t[0]]).length;b.setAttribute('aria-pressed',i==cur);b.lastChild.innerHTML=(i?D[i][2]:'〜28日')+'<br>'+(n?`残り${n}`:'完了')});
  $('now').className='c'+cur;const T=D[cur][4],left=T.filter(t=>!done[t[0]]),t=left.find(x=>x[0]==pick)||left[0],nx=D[cur+1];
- if(t){$('when').textContent='いまやること'+(t.long?'、'+t.long:'');$('name').innerHTML=t[1].replace('|','<br>');$('name').style.setProperty('--n',Math.max(...t[1].split('|').map(x=>x.length)));
+ if(t){$('when').textContent='いまやること'+(t.long?'、'+t.long:'')+(own(t)?`、${own(t)}、お菓子${+S.p[t[0]]||0}粒`:'');$('name').innerHTML=t[1].replace('|','<br>');$('name').style.setProperty('--n',Math.max(...t[1].split('|').map(x=>x.length)));
   $('how').innerHTML=t[7].map(x=>`<li>${x}</li>`).join('');$('did').textContent='終わった';$('did').dataset.t=t[0]}
  else{$('when').textContent=cur?D[cur][1]+'日は、ここまで':'準備は、ここまで';$('name').innerHTML=nx?'おつかれ':'全部<br>終わった';$('name').style.setProperty('--n',4);$('how').innerHTML='';$('did').textContent=nx?nx[1]+'日を見る':'';$('did').dataset.t=''}
  $('did').hidden=!t&&!nx;$('warn').hidden=!(t&&t[8]);$('warn').textContent=t&&t[8]||'';
  const a=left.filter(x=>x!=t),f=T.filter(x=>done[x[0]]);
  $('t1').hidden=!a.length;$('t2').hidden=!f.length;
- $('todo').innerHTML=a.map(x=>li(x,/^余裕/.test(x[2])?'余裕があれば':'')).join('');$('fin').innerHTML=f.map(x=>li(x,'戻す')).join('')};
-let db=null;const dirty=new Set(),busy=new Set(),say=s=>$('st').textContent=s;
+ $('todo').innerHTML=a.map(x=>li(x,own(x)?esc(own(x)):/^余裕/.test(x[2])?'余裕があれば':'')).join('');$('fin').innerHTML=f.map(x=>li(x,'戻す')).join('');
+ const k=Math.max(cur,1),z=Object.keys(S.w).length;$('start').textContent=D[k][1]+(D[k][4].some(x=>S.w[x[0]]!=null)?'日の分担を見る':'日の分担をゲームで決める');
+ $('score').hidden=!z;$('score').textContent=z?`食べていいお菓子　${who(0)} ${eat(0,1)}粒、${who(1)} ${eat(1,1)}粒`:''};
+let db=null;const up=()=>scrollTo({top:0});const dirty=new Set(),busy=new Set(),say=s=>$('st').textContent=s;
 const save=async id=>{if(!db||busy.has(id))return;busy.add(id);
  try{while(dirty.has(id)){dirty.delete(id);await db.doc('ticks/'+id).set({done:!!done[id]})}say('')}
  catch(e){dirty.add(id);say('保存できなかった。通信を確かめて、もう一度押して。')}
  busy.delete(id)};
-const set=(id,v)=>{done[id]=v;dirty.add(id);draw();save(id)},go=i=>{cur=i;pick=null;draw()},up=()=>scrollTo({top:0});
+const keep=()=>{try{localStorage.setItem('osoji',JSON.stringify({done,S}))}catch(e){}};
+let gd=false;const saveG=async()=>{keep();if(!db){gd=true;return}try{gd=false;await db.doc('game/main').set(JSON.parse(JSON.stringify(S)))}catch(e){gd=true;say('分担を保存できなかった。通信を確かめて、もう一度押して。')}};
+const load=o=>{if(!o||gd)return;if(Array.isArray(o.n))S.n=o.n.map(String);S.w={...o.w};S.p={...o.p}};
+// お菓子オークション
+let G=null;const shut=()=>{G=null;$('game').hidden=true;document.querySelector('main').hidden=false;document.querySelector('header').hidden=false;$('more').hidden=false;draw();up()};
+const paint=()=>{const d=D[G.k],T=d[4],h=$('gin'),X='<button type="button" class="x" data-a="x">やめる</button>',go=(a,t,o='')=>`<button type="button" class="btn" data-a="${a}" ${o}>${t}</button>`;
+ $('game').className='c'+G.k;
+ if(G.s=='rule')h.innerHTML=X+`<h2>お菓子<br>オークション</h2><ol><li>作業ごとに「何粒もらえたらやるか」を、1〜5粒で決める。相手には見せない</li><li>少なく言ったほうが担当。もらえるのは、相手が言った数</li><li>同じ数なら、2人でやる。お菓子も2人とももらえる</li></ol><p style="margin-top:14px">お菓子は、チョコやラムネなど小さいもの。その作業が終わったら食べていい。</p>
+ <label>ひとりめの名前<input id="n0" maxlength="10" autocomplete="off" value="${esc(S.n[0])}"></label><label>ふたりめの名前<input id="n1" maxlength="10" autocomplete="off" value="${esc(S.n[1])}"></label>${go('begin',`${d[1]}日の${T.length}個で始める`)}`;
+ if(G.s=='bid'){const n=T.filter(t=>!G.b[G.i][t[0]]).length;h.innerHTML=X+`<h2>${esc(who(G.i))}の番</h2><p>何粒もらえたら、やる？　嫌な作業ほど多く。</p>${T.map(t=>`<div class="q" role="group" aria-label="${nm(t)}"><b>${nm(t)}</b><div>${[1,2,3,4,5].map(v=>`<button type="button" data-b="${t[0]}" data-v="${v}" aria-pressed="${G.b[G.i][t[0]]==v}" aria-label="${v}粒">${v}</button>`).join('')}</div></div>`).join('')}${go('bid',n?`あと${n}個`:'決めた',n?'disabled':'')}`}
+ if(G.s=='pass')h.innerHTML=X+`<h2>${esc(who(1))}に<br>渡す</h2><p>${esc(who(0))}の数字は、もう見えない。</p>${go('pass','受け取った')}`;
+ if(G.s=='open'){const t=T[G.j],a=G.b[0][t[0]],b=G.b[1][t[0]],w=a==b?2:a<b?0:1,q=v=>G.o?v:'？';
+  h.innerHTML=X+`<p style="margin-top:8px">${G.j+1} / ${T.length}</p><h2>${t[1].replace('|','<br>')}</h2><div class="vs"><div class="${G.o&&w==1?'lose':''}">${esc(who(0))}<b>${q(a)}</b></div><div class="${G.o&&w==0?'lose':''}">${esc(who(1))}<b>${q(b)}</b></div></div>${G.o?`<p class="big">${w==2?`同じ数。2人でやって、2人とも${a}粒`:`${esc(who(w))}が担当。${Math.max(a,b)}粒もらえる`}</p>`:''}${G.o?go('next',G.j+1<T.length?'次へ':'結果を見る'):go('flip','せーの、で開ける')}`}
+ if(G.s=='end'){const need=T.reduce((a,t)=>a+(+S.p[t[0]]||0)*(S.w[t[0]]==2?2:1),0);
+  h.innerHTML=X.replace('やめる','閉じる')+`<h2>${d[1]}日の<br>分担</h2>${[0,1,2].map(i=>{const L=T.filter(t=>S.w[t[0]]==i);return i<2||L.length?`<div class="sum"><h3><span>${i<2?esc(who(i)):'ふたりで'}</span><span>${i<2?L.reduce((a,t)=>a+(+S.p[t[0]]||0),0)+'粒':''}</span></h3>${L.length?`<ul>${L.map(t=>`<li><button type="button" data-m="${t[0]}"><span>${nm(t)}</span><span>${+S.p[t[0]]||0}粒</span></button></li>`).join('')}</ul>`:'<p>なし</p>'}</div>`:''}).join('')}
+  <p class="big">お菓子は全部で${need}粒用意する</p><p>都合が悪い作業は、押すと担当が入れ替わる。</p>${go('x','この分担で決まり')}${go('again','もう一回やる')}`}};
+const step=o=>{Object.assign(G,o);paint();up()};
+$('start').addEventListener('click',()=>{const k=Math.max(cur,1);G={k,s:D[k][4].some(x=>S.w[x[0]]!=null)?'end':'rule',b:[{},{}],i:0,j:0,o:false};for(const e of['main','header'])document.querySelector(e).hidden=true;$('more').hidden=true;$('game').hidden=false;step({})});
+$('gin').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!G)return;const T=D[G.k][4],{a,b:id,v,m}=b.dataset;
+ if(id){G.b[G.i][id]=+v;for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x==b);const n=T.filter(t=>!G.b[G.i][t[0]]).length,g=$('gin').querySelector('[data-a=bid]');g.disabled=!!n;g.textContent=n?`あと${n}個`:'決めた'}
+ if(m){S.w[m]=(S.w[m]+1)%3;saveG();paint()}
+ if(a=='x')shut();
+ if(a=='begin'){S.n=[0,1].map(i=>$('n'+i).value.trim());step({s:'bid',i:0,b:[{},{}]})}
+ if(a=='bid')step(G.i?{s:'open',j:0,o:false}:{s:'pass'});
+ if(a=='pass')step({s:'bid',i:1});
+ if(a=='flip')step({o:true});
+ if(a=='next'){if(G.j+1<T.length)step({j:G.j+1,o:false});else{for(const t of T){const x=G.b[0][t[0]],y=G.b[1][t[0]];S.w[t[0]]=x==y?2:x<y?0:1;S.p[t[0]]=Math.max(x,y)}saveG();step({s:'end'})}}
+ if(a=='again')step({s:'rule'})});
+const set=(id,v)=>{done[id]=v;keep();dirty.add(id);draw();save(id)},go=i=>{cur=i;pick=null;draw()};
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
 $('did').addEventListener('click',e=>{const id=$('did').dataset.t;if(id){pick=null;set(id,true)}else go(cur+1);up()});
 $('todo').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick=b.dataset.t;draw();up()}});
 $('fin').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b.dataset.t,false)});
 const today=()=>{const t=new Date();return t.getFullYear()>2026?3:t.getMonth()==11?Math.max(0,t.getDate()-28):0};
-cur=today();draw();document.body.className='js';let day=cur;document.addEventListener('visibilitychange',()=>{const t=today();if(t!=day){day=t;go(t)}});
+cur=today();draw();document.body.className='js';let day=cur;document.addEventListener('visibilitychange',()=>{const t=today();if(t!=day&&!G){day=t;go(t)}});
 (async()=>{try{db=await window.claude?.use('db')}catch(e){}
- if(!db)return say('「終わった」の記録は、閉じると消える。');
+ if(!db){let ok=false;try{const o=JSON.parse(localStorage.getItem('osoji')||'null');if(o){for(const k in o.done)if(by[k]&&!dirty.has(k))done[k]=o.done[k]===true;load(o.S)}ok=true}catch(e){}
+  draw();return say(ok?'記録は、この端末のこのブラウザにだけ残る。':'この画面では記録が残らない。')}
+ db.doc('game/main').onSnapshot(x=>{if(x.exists){load(x.data());draw();if(G&&G.s=='end')paint()}},()=>say('分担の読み込みに失敗した。開き直して。'));if(gd)saveG();
  db.collection('ticks').onSnapshot(s=>{for(const d of s.docs)if(by[d.id]&&!dirty.has(d.id)&&!busy.has(d.id))done[d.id]=d.data().done===true;draw()},()=>say('記録の読み込みに失敗した。開き直して。'));
  for(const id of [...dirty])save(id)})();
 }
