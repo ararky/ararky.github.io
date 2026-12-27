@@ -9,7 +9,7 @@
 <style>
 :root{color-scheme:light}
 .c0{--c:#ffdf1f;--t:#111}.c1{--c:#0e3f86;--t:#fff}.c2{--c:#17642b;--t:#fff}.c3{--c:#f63b1a;--t:#111}
-*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}html{scroll-padding-top:63px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}html{scroll-padding-top:63px;touch-action:manipulation;overscroll-behavior:none}html,body{overflow-x:clip}
 body{margin:0;background:#fff;color:#111;font:17px/1.65 "LINE Seed JP",-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;line-break:strict;-webkit-text-size-adjust:100%}
 h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}h1,h2,h3,b{font-weight:700;line-height:1.3}[hidden]{display:none!important}
 .in{max-width:760px;margin:auto;padding-inline:20px}button{font:inherit;color:#111;cursor:pointer;touch-action:manipulation}
@@ -93,7 +93,7 @@ article ul{list-style:none;padding:2px 0 0 43px;font-size:16px;text-wrap:pretty}
 <style>
 #foot{padding-top:32px}#send{background:#111;color:#fff;border:0;font-weight:700;min-height:56px;padding:0 20px;width:100%}#st{font-size:14px;color:#55534e;margin-top:10px}
 #ic{display:flex;align-items:center;gap:12px;margin-top:26px}#ic p{font-weight:700;margin-right:auto}
-#ic label{display:block;min-height:0;position:relative}#ic input{position:absolute;inset:0;width:100%;height:100%;opacity:0}#ic label:focus-within{outline:4px solid #111;outline-offset:3px;border-radius:50%}#ic img{display:block;border-radius:50%}
+#ic label{display:block;min-height:0;position:relative}#ic input{position:absolute;left:0;top:0;width:1px;height:1px;margin:0;padding:0;border:0;overflow:hidden;clip-path:inset(50%);opacity:0}#ic label:focus-within{outline:4px solid #111;outline-offset:3px;border-radius:50%}#ic img{display:block;border-radius:50%}
 #ic p,#re{white-space:nowrap}#re{background:none;border:0;padding:0;min-height:44px;text-decoration:underline;text-underline-offset:4px}
 #more{max-width:760px;margin:auto;padding:36px 20px 88px;display:grid;gap:44px}
 #more h2{font-size:24px;border-top:3px solid;padding-top:12px}
@@ -155,4 +155,12 @@ const t=new Date(),d=t.getFullYear()==2026&&t.getMonth()==11&&t.getDate()>28?$('
  db.doc('game/split3').onSnapshot(x=>{if(x.exists&&!own){use(x.data().S);draw()}},err);
  for(const i of [...dirty])save(i);if(own)saveS()})();
 }
-</script></body></html>
+</script><script>
+(()=>{let x,y,on,z=()=>window.visualViewport&&visualViewport.scale>1.01;
+addEventListener('touchstart',e=>{on=e.touches.length==1&&!z()?0:2;x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
+addEventListener('touchmove',e=>{if(on==2||e.touches.length>1)return;
+const dx=e.touches[0].clientX-x,dy=e.touches[0].clientY-y,d=document.documentElement;if(!on&&Math.hypot(dx,dy)<4)return;
+if(!on)on=Math.abs(dx)>2*Math.abs(dy)||(dy>0&&scrollY<=0)||(dy<0&&scrollY+innerHeight>=d.scrollHeight-1)?1:2;
+if(on==1&&e.cancelable)e.preventDefault()},{passive:false})})()
+</script>
+</body></html>
