@@ -50,11 +50,11 @@ nav [aria-pressed=true]{border-color:#111;box-shadow:inset 0 0 0 3px #fff}
 #warn{background:#fff;color:#111;border:4px solid #111;font-weight:700;padding:13px 16px;margin-bottom:22px;line-height:1.55}
 #did{background:#fff;color:#111;border:4px solid #111;font-weight:700;font-size:20px;min-height:64px;text-align:center;margin-top:20px;width:100%;max-width:520px}#how{margin-bottom:auto}
 #who{font-size:min(11vw,56px);font-weight:700;line-height:1.2;margin-top:20px}
-#play{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;justify-content:space-between;padding-top:20px}#score{font-size:20px;font-weight:700}
+#play{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;justify-content:space-between;padding-top:20px}
 #draw{border:4px solid #111;font-weight:700;font-size:18px;min-height:58px;padding:0 22px}#draw.sub{border:0;padding:0;min-height:44px;font-size:15px;font-weight:400;text-decoration:underline;text-underline-offset:4px}
 </style>
 <main><section id="now" aria-live="polite"><div class="in"><p id="when"></p><h2 id="name"></h2><p id="warn"></p><ul id="how"></ul><p id="who" hidden></p><button type="button" id="did"></button></div></section>
-<div class="in" id="play"><p id="score"></p><button type="button" id="draw"></button></div>
+<div class="in" id="play"><button type="button" id="draw"></button></div>
 
 <style>
 #rest{padding-block:34px 20px}
@@ -131,9 +131,8 @@ const draw=()=>{
  $('did').hidden=!t&&!nx;$('warn').hidden=!(t&&t[8]);$('warn').textContent=t&&t[8]||'';
  const a=left.filter(x=>x!=t),f=T.filter(x=>done[x[0]]);
  const any=Object.keys(W).length>0,on=t&&t[0] in W;
- $('who').hidden=!on;$('who').textContent=on?P[W[t[0]]]+'がやる':'';if(on)$('did').textContent='終わった。お菓子1個';
- $('score').textContent=any?'お菓子　'+[0,1].map(i=>P[i]+' '+Object.keys(W).filter(k=>done[k]&&W[k]===i).length+'個').join('　'):'';$('score').hidden=!any;
- $('draw').textContent=any?'引き直す':'ワンタップで分担を決める';$('draw').className=any?'sub':'';
+ $('who').hidden=!on;$('who').textContent=on?P[W[t[0]]]+'がやる':'';
+ $('draw').textContent=any?'引き直す':'分担を決める';$('draw').className=any?'sub':'';
  $('t1').hidden=!a.length;$('t2').hidden=!f.length;
  $('todo').innerHTML=a.map(x=>li(x,x[0] in W?P[W[x[0]]]:/^余裕/.test(x[2])?'余裕があれば':'')).join('');$('fin').innerHTML=f.map(x=>li(x,'戻す')).join('')};
 let db=null;const dirty=new Set(),busy=new Set(),say=s=>$('st').textContent=s;
